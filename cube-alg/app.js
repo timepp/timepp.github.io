@@ -45,9 +45,6 @@ function createManeuvers(obj, path) {
     }
 
     var $div = $("<div>");
-    if (obj.note) {
-        $div.append($("<div>").addClass("alert alert-info").html(obj.note.replace(/\n/g, "<br>")));
-    }
     for (var x in obj) {
         var child = obj[x];
         if (child === null || typeof child !== 'object') continue;
@@ -87,9 +84,8 @@ function createCase(c, path) {
     var baseconf = lastBase? "base=" + lastBase + " | " : "";
     
     var $div = $("<div class='clearboth'>");
-    if (c.description || c.note) {
+    if (c.note) {
         $div.append($("<p>")
-                .append($("<span class='desc'>").text(c.description))
                 .append($("<span class='note'>").text(c.note)));
     }
 
@@ -112,7 +108,12 @@ function createCase(c, path) {
 }
 
 function createNav() {
-    var $nav = $("<div class='nav' />");
+    var $nav = $("<div/>");
+    $nav.append($("<a>")
+        .attr("href", "https://wklchris.github.io/blog/Rubik/PLL.html")
+        .attr("target", "_blank")
+        .text("CFOP"));
+    $nav.append($("<hr>"))
     $nav.append(createListNode(maneuvers, ""));
     return $nav;
 }
@@ -131,6 +132,21 @@ function getManeuverCount(obj) {
     return count;
 }
 
+function createManeuverPreview(maneuver) {
+    var $preview = $("<span>").addClass("maneuver-preview");
+    var groups = maneuver.trim().split(/ {2,}/);
+    if (groups.length === 1) {
+        return $preview.text(maneuver);
+    }
+    for (var i = 0; i < groups.length; i++) {
+        if (i > 0) {
+            $preview.append(" ");
+        }
+        $preview.append($("<span>").text(groups[i]));
+    }
+    return $preview;
+}
+
 // return an `ul` node
 function createListNode(obj, path) {
     if ("maneuvers" in obj) {
@@ -143,13 +159,8 @@ function createListNode(obj, path) {
         var child = obj[x];
         if (child === null || typeof child !== 'object') continue;
         
-        var name = x;
-        if ("description" in child) {
-            name = child.description;
-        }
-
         var childpath = (path == ""? x : path + "_" + x);
-        var $a = $("<a>").attr("href", "cube.html?case=" + childpath).text(name);
+        var $a = $("<a>").attr("href", "cube.html?case=" + childpath).text(x);
 
         var $cul = createListNode(child, childpath);
         var count = getManeuverCount(child);
@@ -158,6 +169,14 @@ function createListNode(obj, path) {
         $li.append($a);
         if (count > 0) {
             $li.append($("<span>").addClass("note").text("(" + count + ")"));
+        }
+        if ("maneuvers" in child) {
+            if (child.maneuvers.length === 1) {
+                $li.append(createManeuverPreview(child.maneuvers[0]));
+            }
+            if (child.note) {
+                $li.append($("<span>").addClass("note").text(child.note));
+            }
         }
         if ($cul) {
             $li.append($cul);

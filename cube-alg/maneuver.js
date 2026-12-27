@@ -1,5 +1,8 @@
 // tree structure
-// leaf: {description, note, maneuvers}
+// leaf: {note, maneuvers}
+// Leaf notes are displayed in gray; a single maneuver is previewed in green.
+// Two or more spaces separate preview groups with alternating highlights:
+// "R U R'  U' R U  R' U'"
 // composite: no `maneuvers` property
 // Each maneuver may end with a // comment, displayed below its cube:
 // "R U R' U' // blabla"
@@ -125,28 +128,42 @@ var maneuvers = {
     },
     PLL: {
         Y: {
-            description: "PLL Y",
-            note: "开始两个R2U'非常好记顺手, R2U很难做,所以不会记错. 一个d之后, 接一对对称的RUR' RU'R'.中间插一个B2.",
-            maneuvers: ["R2 U' R2 U' R2 Dw R U R' B2 R U' R'"]
+            maneuvers: ["F  R U' R' U' R U R'  F'  R U R' U'  R' F R F'"]
         },
         E: {
             maneuvers: [
                 "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
-                "R2 U R' U' y R U R' U' R U R' U' R U R' y' R U' R2' // 初始化：R2 U R' U' y 中间：三组基本动作。其中收尾时有一个U' y' U就简化为y'了",
-                ]
+            ],
+            note: "面前的UD分别是: 右右左左右左左右"
         },
-        J: {
-            note: "基本动作变形 R U2 R' U'做两组，最后两步之前插入一个L' U，之后再来一个L",
+        T: {
             maneuvers: [
-                "R U2 R' U' R U2 L' U R' U' L",
-                "L' U2' L U L' U2' R U' L U R'"
-                ]
+                "R U R' U' R' F R2 U' R' U' R U R' F'"
+            ]
         },
         Ja: {
             note: "放倒做，起手正手位，不用换手位，其实挺流畅的",
             maneuvers: [
                 "z U' R D' R2 U R' U' R2 U D R'"
             ]
+        },
+        Jb: {
+            maneuvers: [
+                "R U R' F' R U R' U' R' F R2 U' R' U'",
+                ]
+        },
+        F: {
+            maneuvers: [
+                "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R"
+            ]
+        },
+        V: {
+            maneuvers: [
+                "(R'UR'U') (RD'R'D) (R'UD') (R2U'R2) DR2"
+            ]
+        },
+        Ra: {
+            
         },
         A: {
             note: "D2前都是跟的顺时针R。U都是先做逆时针再做顺时针。",

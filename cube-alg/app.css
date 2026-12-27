@@ -31,6 +31,19 @@
     color: #808080;
 }
 
+.maneuver-preview {
+    margin-left: 20px;
+    color: #008000;
+}
+
+.maneuver-preview > span {
+    background-color: #e2f0d9;
+}
+
+.maneuver-preview > span:nth-child(even) {
+    background-color: #d9eaf7;
+}
+
 body {
     margin: 5px;
 }

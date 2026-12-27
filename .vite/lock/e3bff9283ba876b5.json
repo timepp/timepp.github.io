@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/src/timepp.github.io",
+  "configFile": null,
+  "mode": "development",
+  "pid": 42292,
+  "startTime": "win32:639339744320856639",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
